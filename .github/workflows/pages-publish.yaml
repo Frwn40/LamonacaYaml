@@ -39,13 +39,17 @@ jobs:
           test -z "$(find . -name '*.jpg' -size +500k)"
           test -z "$(find . -name '*.png' -size +500k)"
           test -z "$(find . -name '*.jpeg' -size +500k)"
-      # idea 6 - Controlla che i file necessari esistano
+      #idea 6 - Controlla che i file necessari esistano
       - name: Controllo presenza file
         run: |
           test -f index.html
           test -f style.css
           test -f ciccioGamer.jpg
           test -f idkimg.png
+      #idea 7 - Controllo accessibilità
+      - name: Controllo accessibilità
+        run: |
+          npx --yes pa11y-ci index.html
       #Pubblicazione pagina
       - uses: actions/upload-pages-artifact@v4
         with:
