@@ -39,11 +39,13 @@ jobs:
           test -z "$(find . -name '*.jpg' -size +500k)"
           test -z "$(find . -name '*.png' -size +500k)"
           test -z "$(find . -name '*.jpeg' -size +500k)"
-      #idea 6 - pubblicazione del codice senza commenti e spazi inutili sul browser (ma non su github)
-      - name: codice senza commenti e spazi inutili su browser
+      # idea 6 - Controlla che i file necessari esistano
+      - name: Controllo presenza file
         run: |
-          npx --yes html-minifier-terser index.html --collapse-whitespace --remove-comments --output index.tmp.html
-          mv index.tmp.html index.html
+          test -f index.html
+          test -f style.css
+          test -f ciccioGamer.jpg
+          test -f idkimg.png
       #Pubblicazione pagina
       - uses: actions/upload-pages-artifact@v4
         with:
