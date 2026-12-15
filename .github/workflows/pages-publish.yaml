@@ -50,6 +50,10 @@ jobs:
       - name: Controllo accessibilità
         run: |
           npx --yes pa11y-ci index.html
+      #idea 8 - Punteggio Lighthouse
+      - name: Controllo punteggio Lighthouse
+        run: |
+          npx --yes @lhci/cli@0.17.x autorun
       #Pubblicazione pagina
       - uses: actions/upload-pages-artifact@v4
         with:
