@@ -19,3 +19,6 @@ jobs:
         with:
           path: .
       - uses: actions/deploy-pages@v4
+      - name: Controllo testi provvisori
+        run: |
+          ! grep -rn -e "Lorem ipsum" -e "TODO" --include="*.html" .
