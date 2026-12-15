@@ -42,7 +42,8 @@ jobs:
       #idea 6 - pubblicazione del codice senza commenti e spazi inutili sul browser (ma non su github)
       - name: codice senza commenti e spazi inutili su browser
         run: |
-          npx html-minifier-terser con --collapse-whitespace --remove-comments
+          npx --yes html-minifier-terser index.html --collapse-whitespace --remove-comments --output index.tmp.html
+          mv index.tmp.html index.html
       #Pubblicazione pagina
       - uses: actions/upload-pages-artifact@v4
         with:
