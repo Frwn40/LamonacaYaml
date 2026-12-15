@@ -50,10 +50,15 @@ jobs:
       - name: Controllo accessibilità
         run: |
           npx --yes pa11y-ci index.html
-      #idea 8 - Punteggio Lighthouse
-      - name: Controllo punteggio Lighthouse
+      #idea 8 - Controllo immagini senza ALT
+      - name: Controllo attributi ALT
         run: |
-          npx --yes @lhci/cli@0.17.x autorun
+          immagini=$(grep -rn '<img' --include="*.html" . | grep -vi 'alt=' || true)
+          if [ -n "$immagini" ]; then
+            echo "ERRORE: immagini senza attributo ALT!"
+            echo "$immagini"
+            exit 1
+          fi
       #Pubblicazione pagina
       - uses: actions/upload-pages-artifact@v4
         with:
