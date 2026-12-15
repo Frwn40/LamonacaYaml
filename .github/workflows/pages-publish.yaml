@@ -28,9 +28,11 @@ jobs:
         run: |
           npx html-validate "**/*.html"
       #idea 4 - controllo sui link (tag a, href, img src...etc..)
-      - nome: controllo link
-        run: |
-          Action lycheeverse/lychee-action
+      - name: controllo link
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: index.html style.css
+          fail: true
       #Pubblicazione pagina
       - uses: actions/upload-pages-artifact@v4
         with:
