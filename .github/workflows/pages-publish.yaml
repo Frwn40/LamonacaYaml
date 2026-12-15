@@ -33,6 +33,12 @@ jobs:
         with:
           args: index.html style.css
           fail: true
+      #idea 5 - controllo se un immagine pesa più di 500 KB
+      - name: peso immagine + 500 KB
+        run: |
+          test -z "$(find . -name '*.jpg' -size +500k)"
+          test -z "$(find . -name '*.png' -size +500k)"
+          test -z "$(find . -name '*.jpeg' -size +500k)"
       #Pubblicazione pagina
       - uses: actions/upload-pages-artifact@v4
         with:
