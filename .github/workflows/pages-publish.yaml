@@ -39,6 +39,10 @@ jobs:
           test -z "$(find . -name '*.jpg' -size +500k)"
           test -z "$(find . -name '*.png' -size +500k)"
           test -z "$(find . -name '*.jpeg' -size +500k)"
+      #idea 6 - pubblicazione del codice senza commenti e spazi inutili sul browser (ma non su github)
+      - name: codice senza commenti e spazi inutili su browser
+        run: |
+          npx html-minifier-terser con --collapse-whitespace --remove-comments
       #Pubblicazione pagina
       - uses: actions/upload-pages-artifact@v4
         with:
