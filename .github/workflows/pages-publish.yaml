@@ -15,10 +15,16 @@ jobs:
       name: github-pages
     steps:
       - uses: actions/checkout@v4
+      #questo è quello che controllo i lorem e i TODO
+      - name: Controllo testi provvisori
+        run: |
+          ! grep -rn -e "Lorem ipsum" -e "TODO" --include="*.html" .
+      #questo aggiunge la data a fine pagina
+      - name: data a piè pagina
+        run: |
+          sed -i "s/__DATA__/$(date +%d-%m-%Y)/" index.html
+      #Pubblicazione pagina
       - uses: actions/upload-pages-artifact@v4
         with:
           path: .
       - uses: actions/deploy-pages@v4
-      - name: Controllo testi provvisori
-        run: |
-          ! grep -rn -e "Lorem ipsum" -e "TODO" --include="*.html" .
