@@ -23,6 +23,10 @@ jobs:
       - name: data a piè pagina
         run: |
           sed -i "s/__DATA__/$(date +%d-%m-%Y)/" index.html
+      #idea 3 - blocca la pubblicazione se c'è un tag non chiuso
+      - name: tag non chiusi
+        run: |
+          npx html-validate "**/*.html"
       #Pubblicazione pagina
       - uses: actions/upload-pages-artifact@v4
         with:
